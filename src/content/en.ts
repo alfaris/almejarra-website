@@ -425,5 +425,7 @@ export const en: Content = {
     rights: 'All rights reserved © AlMejarra Coworking Space',
     backToTop: 'Back to top',
     madeWith: 'Made with love in Zagazig',
+    contact: 'Contact us',
+    terms: 'Terms & privacy',
   },
 }

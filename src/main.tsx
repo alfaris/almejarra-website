@@ -6,6 +6,7 @@ import './index.css'
 
 import App from './App'
 import { I18nProvider } from './lib/i18n'
+import { registerWebMcpTools } from './lib/webmcp'
 
 createRoot(document.getElementById('root')!).render(
   <StrictMode>
@@ -14,3 +15,5 @@ createRoot(document.getElementById('root')!).render(
     </I18nProvider>
   </StrictMode>,
 )
+
+registerWebMcpTools()

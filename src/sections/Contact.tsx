@@ -145,29 +145,35 @@ export function Contact() {
           </Reveal>
 
           <Reveal delay={0.1} className="lg:col-span-7">
-            <form onSubmit={sendWhatsApp} noValidate className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur md:p-10">
+            <form
+              onSubmit={sendWhatsApp}
+              noValidate
+              // WebMCP (declarative): an in-browser agent can fill this form for the visitor to send.
+              toolname="book_visit"
+              tooldescription="Fill in a booking or inquiry for AlMejarra coworking space. Submitting opens WhatsApp with the message ready; nothing is stored on the site."
+              className="rounded-[2rem] border border-white/10 bg-white/[0.04] p-6 backdrop-blur md:p-10">
               <h3 className="font-display text-3xl font-semibold">{f.title}</h3>
               <p className="mt-2 text-white/60">{f.intro}</p>
               <div className="mt-8 grid gap-5 sm:grid-cols-2">
                 <div className="grid gap-2">
                   <Label htmlFor="name">{f.name} *</Label>
-                  <Input id="name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={touched && !form.name.trim()} required />
+                  <Input id="name" name="name" toolparamdescription="The person's name" autoComplete="name" value={form.name} onChange={set('name')} aria-invalid={touched && !form.name.trim()} required />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="phone">{f.phone} *</Label>
-                  <Input id="phone" type="tel" dir="ltr" autoComplete="tel" value={form.phone} onChange={set('phone')} aria-invalid={touched && !form.phone.trim()} required className="rtl:text-right" />
+                  <Input id="phone" name="phone" toolparamdescription="Phone number to reply to" type="tel" dir="ltr" autoComplete="tel" value={form.phone} onChange={set('phone')} aria-invalid={touched && !form.phone.trim()} required className="rtl:text-right" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="email">{f.email}</Label>
-                  <Input id="email" type="email" dir="ltr" autoComplete="email" value={form.email} onChange={set('email')} className="rtl:text-right" />
+                  <Input id="email" name="email" toolparamdescription="Email address (optional)" type="email" dir="ltr" autoComplete="email" value={form.email} onChange={set('email')} className="rtl:text-right" />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="occupation">{f.occupation}</Label>
-                  <Input id="occupation" value={form.occupation} onChange={set('occupation')} />
+                  <Input id="occupation" name="occupation" toolparamdescription="What the person studies or does (optional)" value={form.occupation} onChange={set('occupation')} />
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="interest">{f.interest}</Label>
-                  <Select id="interest" value={form.interest} onChange={set('interest')}>
+                  <Select id="interest" name="interest" toolparamdescription="What they are interested in: a space, a package, an event booking, joining the team or a general question" value={form.interest} onChange={set('interest')}>
                     <option value="">—</option>
                     {f.interestOptions.map((o) => (
                       <option key={o} value={o}>
@@ -178,11 +184,11 @@ export function Contact() {
                 </div>
                 <div className="grid gap-2">
                   <Label htmlFor="date">{f.date}</Label>
-                  <Input id="date" type="date" value={form.date} onChange={set('date')} className="[color-scheme:dark]" />
+                  <Input id="date" name="date" toolparamdescription="Preferred date (optional)" type="date" value={form.date} onChange={set('date')} className="[color-scheme:dark]" />
                 </div>
                 <div className="grid gap-2 sm:col-span-2">
                   <Label htmlFor="message">{f.message}</Label>
-                  <Textarea id="message" placeholder={f.messagePlaceholder} value={form.message} onChange={set('message')} />
+                  <Textarea id="message" name="message" toolparamdescription="Anything else to ask or prepare (optional)" placeholder={f.messagePlaceholder} value={form.message} onChange={set('message')} />
                 </div>
               </div>
               {touched && !valid && (

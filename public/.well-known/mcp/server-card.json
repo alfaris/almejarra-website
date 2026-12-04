@@ -1,0 +1,198 @@
+{
+  "$schema": "https://static.modelcontextprotocol.io/schemas/mcp-server-card/v1.json",
+  "version": "1.0",
+  "protocolVersion": "2025-06-18",
+  "serverInfo": {
+    "name": "com.almejarra/coworking",
+    "title": "AlMejarra Coworking Space",
+    "version": "1.0.0"
+  },
+  "name": "com.almejarra/coworking",
+  "title": "AlMejarra Coworking Space",
+  "description": "Read-only facts about AlMejarra, the first coworking space in Sharqia (Zagazig, Egypt): contact details, spaces, packages, FAQ and events, in Arabic and English, plus a tool that prepares a WhatsApp or email booking message.",
+  "websiteUrl": "https://almejarra.com/",
+  "documentationUrl": "https://almejarra.com/llms.txt",
+  "iconUrl": "https://almejarra.com/images/logo-mark.png",
+  "endpoint": "https://almejarra.com/mcp",
+  "transport": {
+    "type": "streamable-http",
+    "endpoint": "https://almejarra.com/mcp"
+  },
+  "remotes": [
+    {
+      "type": "streamable-http",
+      "url": "https://almejarra.com/mcp"
+    }
+  ],
+  "capabilities": {
+    "tools": {
+      "listChanged": false
+    }
+  },
+  "authentication": {
+    "required": false,
+    "schemes": []
+  },
+  "tools": [
+    {
+      "name": "get_business_info",
+      "title": "Business details",
+      "description": "Name, address, map link, phone, WhatsApp, email, social links, Google rating and key pages of AlMejarra coworking space in Zagazig, Egypt.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Language of the answer. Default en."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_spaces",
+      "title": "Spaces",
+      "description": "The four spaces (open coworking, training & meeting room for up to 40, private office, event space for up to 60) with descriptions, amenities and capacity.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Default en."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_packages",
+      "title": "Packages",
+      "description": "Membership packages and what each includes. Prices are given on request.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Default en."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "get_faq",
+      "title": "FAQ",
+      "description": "Frequently asked questions and answers about AlMejarra.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Default en."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "list_events",
+      "title": "Upcoming events",
+      "description": "Upcoming workshops, meetups and bootcamps at AlMejarra, if any are announced.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Default en."
+          }
+        }
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    },
+    {
+      "name": "prepare_booking_message",
+      "title": "Prepare a booking message",
+      "description": "Builds a booking or inquiry message and returns a WhatsApp link and an email link that open it ready to send. Nothing is sent or stored: the person sends the message themselves, and the team replies within 48 hours.",
+      "inputSchema": {
+        "type": "object",
+        "properties": {
+          "name": {
+            "type": "string",
+            "description": "The person's name."
+          },
+          "phone": {
+            "type": "string",
+            "description": "Phone number to reply to."
+          },
+          "email": {
+            "type": "string",
+            "description": "Email address (optional)."
+          },
+          "interest": {
+            "type": "string",
+            "description": "What they want: a space, a package, an event booking, joining the team or a general question."
+          },
+          "date": {
+            "type": "string",
+            "description": "Preferred date, YYYY-MM-DD (optional)."
+          },
+          "message": {
+            "type": "string",
+            "description": "Anything else to ask or prepare (optional)."
+          },
+          "lang": {
+            "type": "string",
+            "enum": [
+              "en",
+              "ar"
+            ],
+            "description": "Language of the message. Default en."
+          }
+        },
+        "required": [
+          "name",
+          "phone"
+        ]
+      },
+      "annotations": {
+        "readOnlyHint": true,
+        "openWorldHint": false
+      }
+    }
+  ]
+}
