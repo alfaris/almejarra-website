@@ -68,6 +68,9 @@ try {
       // Decorative icons below the first screen: React has drawn the page by the time anyone scrolls there.
       const fold = window.innerHeight * 1.5
       document.querySelectorAll('#root svg[aria-hidden="true"]').forEach((svg) => {
+        // Keep icons that are a link's or button's only visible label (social links, for one).
+        const control = svg.closest('a, button')
+        if (control && !control.textContent.trim()) return
         if (svg.getBoundingClientRect().top > fold) svg.setAttribute('data-below-fold', '')
       })
       const root = document.getElementById('root').cloneNode(true)
