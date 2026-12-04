@@ -78,8 +78,9 @@ ErrorDocument 404 /404.html
 </IfModule>
 
 AddType video/mp4 .mp4
-AddType "text/markdown; charset=utf-8" .md
-AddType "text/plain; charset=utf-8" .txt
+AddType text/markdown .md
+# Markdown copies and llms.txt hold Arabic: declare UTF-8 so every client decodes them right.
+AddCharset utf-8 .md .txt
 AddType application/json .json
 AddType image/webp .webp
 AddType font/woff2 .woff2
