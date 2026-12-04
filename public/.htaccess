@@ -62,7 +62,8 @@ ErrorDocument 404 /404.html
     Header append Vary "Accept"
   </FilesMatch>
   <FilesMatch "^index\.html$">
-    Header set Link "</llms.txt>; rel=\"describedby\"; type=\"text/plain\", <index.md>; rel=\"alternate\"; type=\"text/markdown\", </.well-known/mcp/server-card.json>; rel=\"service-desc\"; type=\"application/json\""
+    # Single-quoted so the inner double quotes need no escaping (LiteSpeed sends escapes literally).
+    Header set Link '</llms.txt>; rel="describedby"; type="text/plain", <index.md>; rel="alternate"; type="text/markdown", </.well-known/mcp/server-card.json>; rel="service-desc"; type="application/json"'
   </FilesMatch>
   # The MCP server card must be readable from any origin.
   <FilesMatch "^(server-card\.json|llms\.txt|index\.md)$">
