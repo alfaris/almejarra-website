@@ -1,0 +1,38 @@
+# AlMejarra (المجرة)
+
+> A coworking space in Zagazig, Egypt, since 2014: day and monthly desks, a private office, a training and meeting room for up to 40, and an event space. Book on WhatsApp.
+
+AlMejarra ("the Galaxy") is the first coworking space in Sharqia, Egypt, open in Zagazig since December 2015 (launched January 2015 in 10th of Ramadan City). It offers The Space (open coworking), The Shuttle (training & meeting room), The Capsule (private office), The Planet (event space), and the packages Weekly Use, Alien, Pioneers. Prices are not published: ask on WhatsApp or by email, and the team replies within 48 hours.
+
+- Address: 7 Omar Ibn El-Khattab St., University Villas, Zagazig, Sharqia, Egypt (https://www.google.com/maps/search/?api=1&query=30.587802,31.487646)
+- Phone: +201005048220
+- WhatsApp: https://wa.me/201005048220
+- Email: connect@almejarra.com
+- Google Maps rating: 4.7 / 5 (https://maps.app.goo.gl/J1mZfoPVtUnpyGEJ9)
+
+The site is Arabic first, with an English version. Every page has a Markdown copy at the same URL plus `index.md`, also served for `Accept: text/markdown`.
+
+## Pages
+
+- [Home (English)](https://almejarra.com/en/index.md): spaces, packages, amenities, story, founders, FAQ and contact details
+- [الرئيسية (Home, Arabic)](https://almejarra.com/index.md): the same content in Arabic
+- [Team & honors board (English)](https://almejarra.com/en/team/index.md): the current team, founders and the first crew
+- [الفريق (Team, Arabic)](https://almejarra.com/team/index.md): the same in Arabic
+- [Contact](https://almejarra.com/en/contact/index.md): address, phone, WhatsApp, email and how to book
+- [Terms of use & privacy](https://almejarra.com/en/terms/index.md): what the site does with your data (nothing is stored)
+
+## For agents
+
+- [MCP server](https://almejarra.com/mcp): read-only tools for business details, spaces, packages, FAQ and events, and a tool that prepares a booking message (Streamable HTTP, no authentication). Server card: https://almejarra.com/.well-known/mcp/server-card.json
+- In the browser, the home page registers the same tools through WebMCP (`navigator.modelContext`).
+- Bookings happen on WhatsApp or by email; the site itself stores nothing.
+
+## Optional
+
+- [Sitemap](https://almejarra.com/sitemap.xml)
+- [Facebook events](https://www.facebook.com/almejarra/events)
+- [facebook.com](https://facebook.com/almejarra)
+- [instagram.com](https://instagram.com/almejarra)
+- [twitter.com](https://twitter.com/almejarra)
+- [linkedin.com](https://linkedin.com/company/almejarra-المچرة)
+- [youtube.com](https://youtube.com/almejarra)

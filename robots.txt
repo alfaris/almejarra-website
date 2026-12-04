@@ -1,0 +1,7 @@
+# search: index and link to the site. ai-input: use the content to answer questions, with attribution.
+# ai-train: do not train or fine-tune AI models on it.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: https://almejarra.com/sitemap.xml
