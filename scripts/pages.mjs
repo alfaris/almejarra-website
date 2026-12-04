@@ -6,11 +6,13 @@ import { mkdirSync, readFileSync, writeFileSync } from 'node:fs'
 import { dirname, join } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
+import { agentData, extraPages, jsonLd, llmsTxt, markdown, serverCard, staticPageHtml, tools } from './agents.mjs'
+import { loadContent } from './content.mjs'
+
 const root = join(dirname(fileURLToPath(import.meta.url)), '..')
 const meta = JSON.parse(readFileSync(join(root, 'src/content/meta.json'), 'utf8'))
 const site = meta.siteUrl
-// Node 22 runs the TypeScript data file directly (type stripping), so events have one source.
-const { events } = await import('../src/content/events.ts')
+const content = await loadContent(site)
 
 // When the site content last changed: the latest commit's date, or today outside a git checkout.
 let lastmod
@@ -31,76 +33,6 @@ const pages = [
 const pathFor = (lang, page) => pages.find((p) => p.lang === lang && p.page === page).path
 const esc = (s) => s.replace(/&/g, '&amp;').replace(/"/g, '&quot;').replace(/</g, '&lt;')
 
-const jsonLd = {
-  '@context': 'https://schema.org',
-  '@type': 'CoworkingSpace',
-  name: 'AlMejarra المجرة',
-  alternateName: 'المجرة مساحة عمل مشتركة',
-  url: site,
-  logo: `${site}images/logo.png`,
-  image: `${site}${meta.ogImage}`,
-  email: 'connect@almejarra.com',
-  telephone: ['+201005048220'],
-  foundingDate: '2015-01-12',
-  address: {
-    '@type': 'PostalAddress',
-    streetAddress: '7 Omar Ibn El-Khattab St., University Villas',
-    addressLocality: 'Zagazig',
-    addressRegion: 'Sharqia',
-    addressCountry: 'EG',
-  },
-  geo: { '@type': 'GeoCoordinates', latitude: 30.587802, longitude: 31.487646 },
-  hasMap: 'https://www.google.com/maps?q=30.587802,31.487646',
-  areaServed: [
-    { '@type': 'City', name: 'Zagazig' },
-    { '@type': 'AdministrativeArea', name: 'Sharqia' },
-  ],
-  sameAs: [
-    'https://facebook.com/almejarra',
-    'https://instagram.com/almejarra',
-    'https://x.com/almejarra',
-    'https://www.linkedin.com/company/almejarra-المچرة',
-    'https://youtube.com/almejarra',
-  ],
-}
-
-const today = new Date().toISOString().slice(0, 10)
-
-/** Upcoming events from src/content/events.ts as schema.org Events, in the page's language. */
-function eventsLd(lang) {
-  return events
-    .filter((e) => (e.endDate ?? e.date) >= today)
-    .map((e) => ({
-      '@context': 'https://schema.org',
-      '@type': 'Event',
-      name: e.title[lang],
-      ...(e.description && { description: e.description[lang] }),
-      startDate: e.date,
-      ...(e.endDate && { endDate: e.endDate }),
-      eventStatus: 'https://schema.org/EventScheduled',
-      eventAttendanceMode: 'https://schema.org/OfflineEventAttendanceMode',
-      location: {
-        '@type': 'Place',
-        name: e.place ? `${e.place[lang]} · AlMejarra` : 'AlMejarra',
-        address: jsonLd.address,
-      },
-      organizer: { '@type': 'Organization', name: jsonLd.name, url: site },
-      ...(e.link && { url: e.link }),
-    }))
-}
-
-/** Home → Team trail for the team pages. */
-function breadcrumbLd(lang) {
-  return {
-    '@context': 'https://schema.org',
-    '@type': 'BreadcrumbList',
-    itemListElement: [
-      { '@type': 'ListItem', position: 1, name: lang === 'ar' ? 'الرئيسية' : 'Home', item: `${site}${pathFor(lang, 'home')}` },
-      { '@type': 'ListItem', position: 2, name: meta[lang].team.title.split(' | ')[0], item: `${site}${pathFor(lang, 'team')}` },
-    ],
-  }
-}
-
 function html({ lang, page, path }) {
   const m = meta[lang][page]
   const depth = path.split('/').filter(Boolean).length
@@ -110,7 +42,7 @@ function html({ lang, page, path }) {
     .map((l) => `    <link rel="alternate" hreflang="${l}" href="${site}${pathFor(l, page)}" />`)
     .concat(`    <link rel="alternate" hreflang="x-default" href="${site}${pathFor('ar', page)}" />`)
     .join('\n')
-  const ld = (page === 'home' ? [jsonLd, ...eventsLd(lang)] : [breadcrumbLd(lang)])
+  const ld = jsonLd(content, site, meta, lang, page)
     .map((data) => `\n    <script type="application/ld+json">${JSON.stringify(data).replace(/</g, '\\u003c')}</script>`)
     .join('')
   return `<!doctype html>
@@ -127,6 +59,7 @@ function html({ lang, page, path }) {
     <link rel="apple-touch-icon" href="/favicon.jpg" />
     <link rel="canonical" href="${site}${path}" />
 ${alternates}
+    <link rel="alternate" type="text/markdown" href="${site}${path}index.md" />
 
     <meta property="og:type" content="website" />
     <meta property="og:site_name" content="AlMejarra المجرة" />
@@ -154,13 +87,31 @@ for (const p of pages) {
   writeFileSync(file, html(p))
 }
 
-const urls = pages
+// Markdown copies, the contact and terms pages, llms.txt, and the MCP server's data and card.
+const out = (path, text) => {
+  const file = join(root, 'public', path)
+  mkdirSync(dirname(file), { recursive: true })
+  writeFileSync(file, text)
+}
+const allPages = [...pages, ...extraPages.flatMap((page) => ['ar', 'en'].map((lang) => ({ lang, page, path: `${lang === 'en' ? 'en/' : ''}${page}/` })))]
+for (const p of allPages) {
+  if (extraPages.includes(p.page)) out(`${p.path}index.html`, staticPageHtml(content, site, meta, p.lang, p.page))
+  out(`${p.path}index.md`, markdown(content, site, meta, p.lang, p.page))
+}
+out('llms.txt', llmsTxt(content, site, meta))
+out('mcp-data.json', JSON.stringify({ ...agentData(content, site), tools }, null, 1) + '\n')
+out('.well-known/mcp/server-card.json', JSON.stringify(serverCard(site, tools), null, 2) + '\n')
+// The browser's WebMCP tools (src/lib/webmcp.ts) read the same data.
+writeFileSync(join(root, 'src/content/agent-tools.json'), JSON.stringify(tools, null, 2) + '\n')
+
+const altPath = (lang, page) => allPages.find((p) => p.lang === lang && p.page === page).path
+const urls = allPages
   .map(
     (p) => `  <url>
     <loc>${site}${p.path}</loc>
     <lastmod>${lastmod}</lastmod>
-${['ar', 'en'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${site}${pathFor(l, p.page)}" />`).join('\n')}
-    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${pathFor('ar', p.page)}" />
+${['ar', 'en'].map((l) => `    <xhtml:link rel="alternate" hreflang="${l}" href="${site}${altPath(l, p.page)}" />`).join('\n')}
+    <xhtml:link rel="alternate" hreflang="x-default" href="${site}${altPath('ar', p.page)}" />
   </url>`,
   )
   .join('\n')
@@ -172,5 +123,16 @@ ${urls}
 </urlset>
 `,
 )
-writeFileSync(join(root, 'public/robots.txt'), `User-agent: *\nAllow: /\n\nSitemap: ${site}sitemap.xml\n`)
-console.log(`Generated ${pages.length} pages, sitemap.xml and robots.txt`)
+// Content signals (https://contentsignals.org): search and AI answers may use the content; training may not.
+writeFileSync(
+  join(root, 'public/robots.txt'),
+  `# search: index and link to the site. ai-input: use the content to answer questions, with attribution.
+# ai-train: do not train or fine-tune AI models on it.
+User-agent: *
+Content-Signal: search=yes, ai-input=yes, ai-train=no
+Allow: /
+
+Sitemap: ${site}sitemap.xml
+`,
+)
+console.log(`Generated ${allPages.length} pages with Markdown copies, sitemap.xml, robots.txt, llms.txt and the MCP server card`)

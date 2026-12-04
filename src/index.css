@@ -99,6 +99,14 @@
     @apply bg-background text-foreground font-sans antialiased;
     overflow-x: clip;
   }
+  /* lucide-react's default icon attributes, so the prerendered HTML can leave them out (scripts/prerender.mjs). */
+  svg.lucide {
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 2;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
   ::selection {
     background: var(--nebula);
     color: white;

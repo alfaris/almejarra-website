@@ -40,7 +40,11 @@ await new Promise((resolve) => server.listen(0, '127.0.0.1', resolve))
 const origin = `http://127.0.0.1:${server.address().port}/`
 
 // No WebGL: the galaxy is decoration, and the nebula backdrop stands in for it.
-const browser = await chromium.launch({ args: ['--disable-3d-apis'] })
+// CHROMIUM_PATH lets the build use a Chromium that Playwright did not download itself.
+const browser = await chromium.launch({
+  args: ['--disable-3d-apis'],
+  ...(process.env.CHROMIUM_PATH && { executablePath: process.env.CHROMIUM_PATH }),
+})
 try {
   for (const path of pages) {
     const page = await browser.newPage({ viewport: { width: 1280, height: 800 } })
@@ -58,9 +62,26 @@ try {
     await page.evaluate(() => window.scrollTo(0, 0))
     await page.waitForTimeout(1500)
 
+    // Trim the snapshot so readers that don't run JavaScript (search engines, AI agents) pay for
+    // text rather than markup. React renders the full page anyway once its script loads.
     const markup = await page.evaluate(() => {
-      const root = document.getElementById('root')
+      // Decorative icons below the first screen: React has drawn the page by the time anyone scrolls there.
+      const fold = window.innerHeight * 1.5
+      document.querySelectorAll('#root svg[aria-hidden="true"]').forEach((svg) => {
+        if (svg.getBoundingClientRect().top > fold) svg.setAttribute('data-below-fold', '')
+      })
+      const root = document.getElementById('root').cloneNode(true)
+      root.querySelectorAll('svg[data-below-fold]').forEach((svg) => svg.remove())
       root.querySelectorAll('canvas').forEach((c) => c.remove())
+      // Second copies that only make the marquee strips loop seamlessly.
+      root.querySelectorAll('[data-duplicate]').forEach((el) => el.remove())
+      // lucide-react's default attributes, set by the svg.lucide rule in src/index.css instead.
+      const defaults = { fill: 'none', stroke: 'currentColor', 'stroke-width': '2', 'stroke-linecap': 'round', 'stroke-linejoin': 'round' }
+      root.querySelectorAll('svg').forEach((svg) => {
+        svg.removeAttribute('xmlns')
+        if (!svg.classList.contains('lucide')) return
+        for (const [name, value] of Object.entries(defaults)) if (svg.getAttribute(name) === value) svg.removeAttribute(name)
+      })
       return root.innerHTML
     })
     if (errors.length) throw new Error(`/${path}: ${errors.join('; ')}`)

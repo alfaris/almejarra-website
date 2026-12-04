@@ -169,5 +169,13 @@ export interface Content {
     }
   }
   whatsappFab: { label: string; message: string }
-  footer: { about: string; rights: string; backToTop: string; madeWith: string }
+  footer: {
+    about: string
+    rights: string
+    backToTop: string
+    madeWith: string
+    /** Links to the static contact and terms pages (/contact/, /terms/). */
+    contact: string
+    terms: string
+  }
 }

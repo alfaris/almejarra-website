@@ -1,0 +1,492 @@
+{
+ "generated": "2026-12-04",
+ "site": "https://almejarra.com/",
+ "business": {
+  "name": {
+   "ar": "المجرة",
+   "en": "AlMejarra"
+  },
+  "description": {
+   "ar": "أول مساحة عمل مشتركة في الشرقية، ومركز مجتمعي لرواد الأعمال وأصحاب الأعمال المستقلة ومهاويس التقنية والطلاب.",
+   "en": "The first coworking space in Sharqia, and a community hub for entrepreneurs, freelancers, tech geeks and students."
+  },
+  "address": {
+   "ar": "7 شارع عمر بن الخطاب، فلل الجامعة، الزقازيق، الشرقية",
+   "en": "7 Omar Ibn El-Khattab St., University Villas, Zagazig, Sharqia, Egypt"
+  },
+  "map": "https://www.google.com/maps/search/?api=1&query=30.587802,31.487646",
+  "googleMaps": "https://maps.app.goo.gl/J1mZfoPVtUnpyGEJ9",
+  "rating": 4.7,
+  "phones": [
+   "+201005048220"
+  ],
+  "whatsapp": "https://wa.me/201005048220",
+  "email": "connect@almejarra.com",
+  "socials": [
+   "https://facebook.com/almejarra",
+   "https://instagram.com/almejarra",
+   "https://twitter.com/almejarra",
+   "https://linkedin.com/company/almejarra-المچرة",
+   "https://youtube.com/almejarra"
+  ],
+  "founded": "2015-01-12",
+  "replyTime": {
+   "ar": "تابعنا على الشبكات الاجتماعية أو ابعتلنا على طول، وهنرد عليك خلال 48 ساعة.",
+   "en": "Follow us on social media or message us directly. We reply within 48 hours."
+  },
+  "pages": {
+   "home": "https://almejarra.com/",
+   "english": "https://almejarra.com/en/",
+   "team": "https://almejarra.com/team/",
+   "contact": "https://almejarra.com/contact/",
+   "terms": "https://almejarra.com/terms/",
+   "llms": "https://almejarra.com/llms.txt"
+  }
+ },
+ "spaces": {
+  "ar": [
+   {
+    "id": "space",
+    "name": "فضاء المجرة",
+    "type": "مساحة العمل المشتركة",
+    "description": "مساحة واسعة بتطل على حدائق البيوت حوالينا، مع ضوء الشمس ونسمة الهوا. مكاتب وكراسي ذكية من إيكيا اخترناها بعناية، وديكور مختلف يخليك تحس بالتميز، سواء بتشتغل أو بتذاكر أو بتقرا أو بتتجمع مع زمايلك.",
+    "features": [
+     "واي فاي سريع مجاناً",
+     "مشروبات وسناكس طول اليوم",
+     "طابعة وسكانر",
+     "أثاث إيكيا وكراسي بين باج"
+    ],
+    "capacity": null
+   },
+   {
+    "id": "shuttle",
+    "name": "المكوك",
+    "type": "قاعة التدريب والاجتماعات",
+    "description": "قاعة مجهزة لتنظيم المحاضرات والاجتماعات وورش العمل، بتستوعب لحد 40 فرد. ولو محتاج أكل أو مشروبات بنوفرهولك.",
+    "features": [
+     "بروجيكتور ونظام صوت",
+     "سبورات ثابتة ومتحركة",
+     "إنترنت واي فاي",
+     "ضيافة عند الطلب"
+    ],
+    "capacity": "لحد 40 فرد"
+   },
+   {
+    "id": "capsule",
+    "name": "الكبسولة",
+    "type": "مكتب خاص",
+    "description": "مساحة مخصصة لرواد الأعمال وأصحاب العمل المستقل، بمكتب خاص وخصوصية أكتر من باقي المساحات. ومش بس كده، بنساعدك في التسويق الإلكتروني مع المجرة ونوفرلك كل الأدوات اللي تقدر عليها لنجاح مشروعك، لأن نجاحك من نجاحنا.",
+    "features": [
+     "خصوصية ومكتب مخصوص",
+     "إنترنت عالي السرعة",
+     "مطبخ مجهز",
+     "دعم تسويقي لمشروعك"
+    ],
+    "capacity": null
+   },
+   {
+    "id": "planet",
+    "name": "الكوكب",
+    "type": "مساحة الفعاليات",
+    "description": "لما الفكرة تكبر عن قاعة، الفضاء كله يتحول لمساحة فعاليات تستوعب لحد 60 فرد: لقاءات مجتمعية، هاكاثونات، عروض ومعسكرات تدريبية.",
+    "features": [
+     "لحد 60 فرد",
+     "فعاليات ولقاءات",
+     "تجهيزات عرض وصوت",
+     "تنظيم ودعم من فريقنا"
+    ],
+    "capacity": "لحد 60 فرد"
+   }
+  ],
+  "en": [
+   {
+    "id": "space",
+    "name": "The Space",
+    "type": "Open coworking",
+    "description": "A generous room overlooking the gardens around us, with sunlight and a fresh breeze. Carefully chosen IKEA desks and chairs and a distinctive interior make it a great place to work, study, read or meet your colleagues.",
+    "features": [
+     "Fast free Wi-Fi",
+     "Drinks & snacks all day",
+     "Printer & scanner",
+     "IKEA furniture & bean bags"
+    ],
+    "capacity": null
+   },
+   {
+    "id": "shuttle",
+    "name": "The Shuttle",
+    "type": "Training & meeting room",
+    "description": "A room equipped for talks, meetings and workshops that seats up to 40 people. Food and drinks are available on request.",
+    "features": [
+     "Projector & sound system",
+     "Fixed & mobile whiteboards",
+     "Wi-Fi internet",
+     "Catering on request"
+    ],
+    "capacity": "Up to 40 people"
+   },
+   {
+    "id": "capsule",
+    "name": "The Capsule",
+    "type": "Private office",
+    "description": "A dedicated space for founders and freelancers: a private desk with more privacy than the rest of the space. We also help you with online marketing through AlMejarra and give you every tool we can for your project to succeed, because your success is ours.",
+    "features": [
+     "Private, dedicated desk",
+     "High-speed internet",
+     "Equipped kitchen",
+     "Marketing support"
+    ],
+    "capacity": null
+   },
+   {
+    "id": "planet",
+    "name": "The Planet",
+    "type": "Event space",
+    "description": "When an idea outgrows a room, the whole space becomes a venue for up to 60 guests: community meetups, hackathons, demo days and bootcamps.",
+    "features": [
+     "Up to 60 guests",
+     "Events & meetups",
+     "AV equipment",
+     "Support from our team"
+    ],
+    "capacity": "Up to 60 guests"
+   }
+  ]
+ },
+ "packages": {
+  "ar": {
+   "note": "الأسعار والتفاصيل بتتحدد حسب المدة واحتياجاتك. ابعتلنا وهنرد عليك خلال 48 ساعة.",
+   "items": [
+    {
+     "id": "weekly",
+     "name": "Weekly Use",
+     "description": "للي محتاج مكان هادي يشتغل أو يذاكر فيه أيام محددة في الأسبوع.",
+     "features": [
+      "مكتب في فضاء المجرة",
+      "واي فاي ومشروبات",
+      "طابعة وسكانر"
+     ],
+     "price": "تواصل للأسعار"
+    },
+    {
+     "id": "alien",
+     "name": "Alien",
+     "description": "للمستقل اللي بقى المجرة كوكبه التاني: وصول مرن ومجتمع حواليه.",
+     "features": [
+      "كل مميزات Weekly Use",
+      "أولوية في الفعاليات وورش العمل",
+      "شبكة معارف ومجتمع"
+     ],
+     "price": "تواصل للأسعار"
+    },
+    {
+     "id": "pioneers",
+     "name": "Pioneers",
+     "description": "لرواد الأعمال والفرق الصغيرة اللي محتاجة استقرار وقاعدة ثابتة.",
+     "features": [
+      "كل مميزات Alien",
+      "إمكانية مكتب خاص في الكبسولة",
+      "دعم تسويقي مع المجرة"
+     ],
+     "price": "تواصل للأسعار"
+    }
+   ]
+  },
+  "en": {
+   "note": "Pricing depends on duration and what you need. Message us and we will reply within 48 hours.",
+   "items": [
+    {
+     "id": "weekly",
+     "name": "Weekly Use",
+     "description": "For anyone who needs a calm place to work or study on set days of the week.",
+     "features": [
+      "A desk in The Space",
+      "Wi-Fi & drinks",
+      "Printer & scanner"
+     ],
+     "price": "Contact for pricing"
+    },
+    {
+     "id": "alien",
+     "name": "Alien",
+     "description": "For freelancers who made AlMejarra their second planet: flexible access and a community around you.",
+     "features": [
+      "Everything in Weekly Use",
+      "Priority for events & workshops",
+      "Network & community"
+     ],
+     "price": "Contact for pricing"
+    },
+    {
+     "id": "pioneers",
+     "name": "Pioneers",
+     "description": "For founders and small teams who need a stable base.",
+     "features": [
+      "Everything in Alien",
+      "Private desk option in the Capsule",
+      "Marketing support with AlMejarra"
+     ],
+     "price": "Contact for pricing"
+    }
+   ]
+  }
+ },
+ "faq": {
+  "ar": [
+   {
+    "question": "بدأتوا إزاي وإمتى؟",
+    "answer": "بدأنا رحلة المجرة في 25 أغسطس 2014، وانطلقت المجرة في 12 يناير 2015 من مقرها في العاشر من رمضان، وافتتاحها الرسمي كان في حدث بعنوان The Big Bang في مارس 2015. وفي ديسمبر 2015 افتتحنا فرع الزقازيق في إيفنت بعنوان «انطلاقة جديدة»، وبعدها قفلنا فرع العاشر من رمضان، ومن وقتها مقرنا في الزقازيق."
+   },
+   {
+    "question": "إنتوا مين؟",
+    "answer": "المجرة مساحة عمل مشتركة ومركز مجتمعي للطلاب وأصحاب الأعمال المستقلة ورواد الأعمال ومهاويس التقنية (الجيكس)، فيها مساحات للعمل المشترك، وكمان فعاليات لتنمية المهارات وبناء مجتمع المستقلين ورواد الأعمال."
+   },
+   {
+    "question": "مكانكم فين بالظبط؟",
+    "answer": "7 شارع عمر بن الخطاب، فلل الجامعة، الزقازيق، محافظة الشرقية. تقدر تفتح الخريطة من قسم التواصل."
+   },
+   {
+    "question": "ينفع أحجز قاعة لورشة عمل أو اجتماع؟",
+    "answer": "أكيد. المكوك بيستوعب لحد 40 فرد ومجهز ببروجيكتور ونظام صوت وسبورات، والفضاء كله ممكن يتحول لمساحة فعاليات لحد 60 فرد. ابعتلنا اليوم والوقت وعدد الحضور."
+   },
+   {
+    "question": "إيه اللي متاح جوه المساحة؟",
+    "answer": "واي فاي سريع مجاناً، مشروبات ساخنة وباردة وسناكس، طابعة وسكانر، مطبخ، وأثاث مريح من إيكيا."
+   },
+   {
+    "question": "إزاي أنضم لفريق المجرة كمتطوع؟",
+    "answer": "ابعتلنا من نموذج التواصل واختار «الانضمام للفريق»، وقولنا مجالك: تسويق، سوشيال ميديا، بناء مجتمع وتنظيم أحداث، تمويل، موارد بشرية، تصميم أو تصوير."
+   }
+  ],
+  "en": [
+   {
+    "question": "How and when did you start?",
+    "answer": "We started the AlMejarra journey on August 25, 2014, and launched on January 12, 2015 in 10th of Ramadan City, with an official opening event called “The Big Bang” in March 2015. In December 2015 we opened in Zagazig with an event called “A New Launch”, then closed the 10th of Ramadan branch; Zagazig has been our home ever since."
+   },
+   {
+    "question": "Who are you?",
+    "answer": "AlMejarra is a coworking space and community hub for students, freelancers, entrepreneurs and tech geeks. We offer coworking plus events that build skills and a community of independents and founders."
+   },
+   {
+    "question": "Where exactly are you?",
+    "answer": "7 Omar Ibn El-Khattab St., University Villas, Zagazig, Sharqia, Egypt. Open the map from the contact section."
+   },
+   {
+    "question": "Can I book a room for a workshop or meeting?",
+    "answer": "Yes. The Shuttle seats up to 40 and has a projector, sound system and whiteboards, and the whole space can host events for up to 60. Send us the date, time and headcount."
+   },
+   {
+    "question": "What is included in the space?",
+    "answer": "Fast free Wi-Fi, hot and cold drinks and snacks, a printer and scanner, a kitchen and comfortable IKEA furniture."
+   },
+   {
+    "question": "How can I volunteer with the AlMejarra team?",
+    "answer": "Use the contact form, choose “Join the team”, and tell us your area: marketing, social media, community and events, fundraising, HR, design or photography."
+   }
+  ]
+ },
+ "events": [],
+ "eventsPage": "https://www.facebook.com/almejarra/events",
+ "interests": {
+  "ar": [
+   "مكتب في فضاء المجرة",
+   "باقة Weekly Use",
+   "باقة Alien",
+   "باقة Pioneers",
+   "حجز المكوك",
+   "الكبسولة (مكتب خاص)",
+   "تنظيم فعالية",
+   "الانضمام للفريق",
+   "سؤال عام"
+  ],
+  "en": [
+   "A desk in The Space",
+   "Weekly Use package",
+   "Alien package",
+   "Pioneers package",
+   "Booking the Shuttle",
+   "The Capsule (private office)",
+   "Hosting an event",
+   "Joining the team",
+   "General question"
+  ]
+ },
+ "form": {
+  "ar": {
+   "name": "الاسم",
+   "phone": "رقم التليفون",
+   "email": "الإيميل",
+   "interest": "مهتم بإيه؟",
+   "date": "اليوم اللي يناسبك"
+  },
+  "en": {
+   "name": "Name",
+   "phone": "Phone number",
+   "email": "Email",
+   "interest": "Interested in",
+   "date": "Preferred date"
+  }
+ },
+ "tools": [
+  {
+   "name": "get_business_info",
+   "title": "Business details",
+   "description": "Name, address, map link, phone, WhatsApp, email, social links, Google rating and key pages of AlMejarra coworking space in Zagazig, Egypt.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Language of the answer. Default en."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_spaces",
+   "title": "Spaces",
+   "description": "The four spaces (open coworking, training & meeting room for up to 40, private office, event space for up to 60) with descriptions, amenities and capacity.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Default en."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_packages",
+   "title": "Packages",
+   "description": "Membership packages and what each includes. Prices are given on request.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Default en."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "get_faq",
+   "title": "FAQ",
+   "description": "Frequently asked questions and answers about AlMejarra.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Default en."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "list_events",
+   "title": "Upcoming events",
+   "description": "Upcoming workshops, meetups and bootcamps at AlMejarra, if any are announced.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Default en."
+     }
+    }
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  },
+  {
+   "name": "prepare_booking_message",
+   "title": "Prepare a booking message",
+   "description": "Builds a booking or inquiry message and returns a WhatsApp link and an email link that open it ready to send. Nothing is sent or stored: the person sends the message themselves, and the team replies within 48 hours.",
+   "inputSchema": {
+    "type": "object",
+    "properties": {
+     "name": {
+      "type": "string",
+      "description": "The person's name."
+     },
+     "phone": {
+      "type": "string",
+      "description": "Phone number to reply to."
+     },
+     "email": {
+      "type": "string",
+      "description": "Email address (optional)."
+     },
+     "interest": {
+      "type": "string",
+      "description": "What they want: a space, a package, an event booking, joining the team or a general question."
+     },
+     "date": {
+      "type": "string",
+      "description": "Preferred date, YYYY-MM-DD (optional)."
+     },
+     "message": {
+      "type": "string",
+      "description": "Anything else to ask or prepare (optional)."
+     },
+     "lang": {
+      "type": "string",
+      "enum": [
+       "en",
+       "ar"
+      ],
+      "description": "Language of the message. Default en."
+     }
+    },
+    "required": [
+     "name",
+     "phone"
+    ]
+   },
+   "annotations": {
+    "readOnlyHint": true,
+    "openWorldHint": false
+   }
+  }
+ ]
+}
